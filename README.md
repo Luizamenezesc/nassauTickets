@@ -1,326 +1,177 @@
-
-
-\# nassauTickets
-
-
+# nassauTickets
 
 Sistema web para gerenciamento de atendimento e controle de tickets em um laboratório de análises clínicas.
 
-
-
-\## 1. Objetivo
-
-
+## 1. Objetivo
 
 O nassauTickets tem como objetivo organizar o fluxo de atendimento de clientes, permitindo a emissão de tickets, o gerenciamento de filas, a chamada pelos atendentes e a visualização das chamadas em um painel público.
 
+## 2. Funcionalidades
 
+- Emissão de tickets para três tipos de atendimento:
+  - SP: Senha Prioritária.
+  - SE: Senha para retirada de exames.
+  - SG: Senha Geral.
+- Organização da fila conforme as regras de prioridade.
+- Login de funcionários.
+- Seleção de guichê pelo atendente.
+- Chamada e segunda chamada de tickets.
+- Registro de início e finalização do atendimento.
+- Registro de não comparecimento.
+- Painel público com as últimas cinco chamadas.
+- Aviso sonoro de novas chamadas.
+- Cadastro e consulta de funcionários pelo gerente.
+- Relatórios diários e mensais para gerentes.
 
-\## 2. Funcionalidades
+## 3. Tecnologias utilizadas
 
+- React 19
+- Vite
+- Node.js
+- Express
+- MySQL 8.0
+- HTML
+- CSS
+- JavaScript
+- Git e GitHub
 
-
-\- Emissão de tickets para três tipos de atendimento:
-
-&#x20; - SP: Serviço Prioritário.
-
-&#x20; - SE: Retirada de Exames.
-
-&#x20; - SG: Serviço Geral.
-
-\- Organização da fila conforme as regras de prioridade.
-
-\- Login de funcionários.
-
-\- Seleção de guichê pelo atendente.
-
-\- Chamada e segunda chamada de tickets.
-
-\- Registro de início e finalização do atendimento.
-
-\- Registro de não comparecimento.
-
-\- Painel público com as últimas chamadas.
-
-\- Aviso sonoro de novas chamadas.
-
-\- Cadastro e consulta de funcionários pelo gerente.
-
-\- Relatórios diários e mensais para gerentes.
-
-
-
-\## 3. Tecnologias utilizadas
-
-
-
-\- React
-
-\- Vite
-
-\- Node.js
-
-\- Express
-
-\- MySQL
-
-\- HTML
-
-\- CSS
-
-\- JavaScript
-
-\- Git e GitHub
-
-
-
-\## 4. Estrutura do projeto
-
-
+## 4. Estrutura do projeto
 
 ```text
-
 nassauTickets/
-
 ├── backend/
-
 │   ├── config/
-
 │   ├── controllers/
-
 │   ├── middlewares/
-
 │   ├── routes/
-
 │   └── services/
-
 ├── docs/
-
 │   ├── branding/
-
 │   ├── mer/
-
 │   ├── mockups/
-
 │   ├── models/
-
 │   │   └── uml/
-
 │   └── requirements/
-
 ├── frontend/
-
 │   └── src/
-
 ├── .gitignore
-
 ├── LICENSE
-
 └── README.md
-
 ```
 
+## 5. Requisitos para execução
 
+- Node.js instalado.
+- MySQL Server 8.0 instalado e em execução.
+- MySQL Workbench (recomendado).
+- Git instalado.
 
-\## 5. Requisitos para execução
+## 6. Configuração do banco de dados
 
+1. Inicie o MySQL Server.
+2. Abra o MySQL Workbench e conecte-se ao servidor.
+3. Crie o banco de dados:
 
+```sql
+CREATE DATABASE nassau_tickets;
+```
 
-\- Node.js instalado.
+4. Utilize o banco de dados `nassau_tickets`.
+5. Crie as tabelas necessárias conforme o modelo de dados documentado em `docs/mer/modelo-er.md`.
 
-\- MySQL Server instalado e em execução.
+O sistema utiliza as tabelas `tickets`, `atendentes`, `guiches` e `historico_atendimentos`.
 
-\- Git instalado.
+## 7. Configuração do backend
 
-
-
-\## 6. Configuração do banco de dados
-
-
-
-1\. Abra o MySQL Workbench.
-
-2\. Crie o banco de dados chamado `nassau\_tickets`.
-
-3\. Execute os comandos SQL de criação das tabelas disponibilizados na documentação do projeto.
-
-
-
-\## 7. Configuração do backend
-
-
-
-Abra um terminal na pasta `backend`:
-
-
+Abra um terminal na pasta raiz do projeto e execute:
 
 ```bash
-
 cd backend
-
 npm install
-
 ```
 
-
-
-Configure o arquivo `.env` dentro da pasta `backend`, utilizando as variáveis:
-
-
+Crie um arquivo chamado `.env` dentro da pasta `backend`, com as seguintes variáveis:
 
 ```env
-
-DB\_HOST=localhost
-
-DB\_USER=seu\_usuario
-
-DB\_PASSWORD=sua\_senha
-
-DB\_NAME=nassau\_tickets
-
-DB\_PORT=3306
-
-JWT\_SECRET=sua\_chave\_secreta
-
+DB_HOST=localhost
+DB_USER=seu_usuario
+DB_PASSWORD=sua_senha
+DB_NAME=nassau_tickets
+DB_PORT=3306
+JWT_SECRET=sua_chave_secreta
 ```
 
+Substitua os valores de exemplo pelas configurações do seu ambiente.
 
-
-Substitua os valores de exemplo pelas configurações do seu ambiente. Não compartilhe nem envie o arquivo `.env` ao GitHub.
-
-
+**Importante:** não compartilhe o arquivo `.env` nem envie credenciais para o GitHub.
 
 Para iniciar o backend:
 
-
-
 ```bash
-
 npm run dev
-
 ```
-
-
 
 O servidor será executado em:
 
-
-
 `http://localhost:3001`
 
+## 8. Configuração do frontend
 
-
-\## 8. Configuração do frontend
-
-
-
-Abra outro terminal na pasta `frontend`:
-
-
+Abra outro terminal na pasta raiz do projeto e execute:
 
 ```bash
-
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
-
-
 
 O Vite exibirá no terminal o endereço local para acessar a aplicação, geralmente:
 
-
-
 `http://localhost:5173`
-
-
 
 Caso essa porta esteja ocupada, poderá ser utilizada outra porta indicada pelo Vite.
 
+## 9. Execução do sistema
 
+Para utilizar o sistema, mantenha os seguintes serviços em execução:
 
-\## 9. Execução do sistema
+1. MySQL Server.
+2. Backend Node.js.
+3. Frontend React.
 
+A aplicação disponibiliza interfaces para clientes, atendentes e gerentes, conforme as permissões de cada perfil.
 
-
-Para utilizar o sistema, mantenha o MySQL e o backend em execução e inicie o frontend em outro terminal.
-
-
-
-O sistema disponibiliza interfaces para clientes, atendentes e gerentes, conforme as permissões de cada perfil.
-
-
-
-\## 10. Documentação
-
-
+## 10. Documentação
 
 A documentação complementar está disponível na pasta `docs/`, incluindo:
 
+- Requisitos funcionais e não funcionais.
+- Regras de negócio.
+- Modelo Entidade-Relacionamento.
+- Diagramas UML.
+- Descrição das telas.
+- Identidade visual.
 
+## Membros
 
-\- Requisitos funcionais e não funcionais.
-
-\- Regras de negócio.
-
-\- Modelo Entidade-Relacionamento.
-
-\- Diagramas UML.
-
-\- Descrição das telas.
-
-\- Identidade visual.
-
-
-
-\## 11. Integrantes da equipe
-
-
-
-| Nome | Matrícula | Função |
-
+| Nome | Matrícula | Papel |
 |---|---|---|
-
 | Maria Luiza Menezes Cordeiro | 01899275 | Desenvolvedor |
-
 | Matheus Henrique Braga Carvalho | 01901320 | Testador |
-
 | Igor Vitório Ribeiro Coutinho | 01907958 | Scrum Master |
-
 | Simone Cordeiro | 01880148 | Documentador |
-
 | Raul Miguel Souza Brederode | 01624548 | Testador |
-
 | Lucas Henrique Souza da Silva | 01793356 | Desenvolvedor |
 
-
-
-\## 12. Branches
-
-
+## 11. Branches
 
 O projeto utiliza duas branches principais:
 
+- `main`: versão principal e estável.
+- `dev`: branch de desenvolvimento.
 
+As alterações são realizadas na branch `dev` e posteriormente integradas à `main` por meio de merge.
 
-\- `main`: versão principal e estável.
-
-\- `dev`: branch de desenvolvimento.
-
-
-
-As alterações são realizadas na branch `dev` e posteriormente integradas à `main`.
-
-
-
-\## 13. Licença
-
-
+## 12. Licença
 
 Este projeto está sob a licença MIT. Consulte o arquivo `LICENSE` para mais informações.
-
-
-
