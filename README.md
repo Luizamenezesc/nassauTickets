@@ -1,36 +1,62 @@
+
+
 \# nassauTickets
 
 
 
-\## Descricao
+Sistema web para gerenciamento de atendimento e controle de tickets em um laboratório de análises clínicas.
 
 
 
-O nassauTickets e um sistema web para gerenciamento de atendimento e controle de tickets em um laboratorio de analises clinicas.
+\## 1. Objetivo
 
 
 
-O sistema tem como objetivo organizar o fluxo de atendimento, permitindo a emissao de senhas, o gerenciamento das filas, a chamada dos clientes pelos atendentes e a exibicao das senhas chamadas em um painel.
+O nassauTickets tem como objetivo organizar o fluxo de atendimento de clientes, permitindo a emissão de tickets, o gerenciamento de filas, a chamada pelos atendentes e a visualização das chamadas em um painel público.
 
 
 
-\## Objetivo
+\## 2. Funcionalidades
 
 
 
-Desenvolver uma aplicacao web capaz de controlar o atendimento de clientes em um laboratorio de analises clinicas, organizando diferentes tipos de atendimento e permitindo o acompanhamento das chamadas.
+\- Emissão de tickets para três tipos de atendimento:
+
+&#x20; - SP: Serviço Prioritário.
+
+&#x20; - SE: Retirada de Exames.
+
+&#x20; - SG: Serviço Geral.
+
+\- Organização da fila conforme as regras de prioridade.
+
+\- Login de funcionários.
+
+\- Seleção de guichê pelo atendente.
+
+\- Chamada e segunda chamada de tickets.
+
+\- Registro de início e finalização do atendimento.
+
+\- Registro de não comparecimento.
+
+\- Painel público com as últimas chamadas.
+
+\- Aviso sonoro de novas chamadas.
+
+\- Cadastro e consulta de funcionários pelo gerente.
+
+\- Relatórios diários e mensais para gerentes.
 
 
 
-O sistema devera considerar as regras de prioridade, registrar os atendimentos e disponibilizar informacoes para acompanhamento e auditoria.
-
-
-
-\## Tecnologias
+\## 3. Tecnologias utilizadas
 
 
 
 \- React
+
+\- Vite
 
 \- Node.js
 
@@ -48,29 +74,25 @@ O sistema devera considerar as regras de prioridade, registrar os atendimentos e
 
 
 
-\## Arquitetura
+\## 4. Estrutura do projeto
 
 
 
-O projeto sera organizado em:
-
-
-
-\- frontend/ - interface da aplicacao desenvolvida em React.
-
-\- backend/ - servicos e API responsaveis pela comunicacao com o sistema.
-
-\- docs/ - documentacao do projeto, requisitos, diagramas, modelos, mockups e identidade visual.
-
-
-
-\## Estrutura do Projeto
-
-
+```text
 
 nassauTickets/
 
 ├── backend/
+
+│   ├── config/
+
+│   ├── controllers/
+
+│   ├── middlewares/
+
+│   ├── routes/
+
+│   └── services/
 
 ├── docs/
 
@@ -88,79 +110,177 @@ nassauTickets/
 
 ├── frontend/
 
+│   └── src/
+
 ├── .gitignore
 
 ├── LICENSE
 
 └── README.md
 
-
-
-\## Instalacao
-
-
-
-Clone o repositorio:
+```
 
 
 
-git clone https://github.com/Luizamenezesc/nassauTickets.git
+\## 5. Requisitos para execução
 
 
 
-Entre na pasta do projeto:
+\- Node.js instalado.
+
+\- MySQL Server instalado e em execução.
+
+\- Git instalado.
 
 
 
-cd nassauTickets
+\## 6. Configuração do banco de dados
 
 
 
-Entre na pasta do frontend:
+1\. Abra o MySQL Workbench.
+
+2\. Crie o banco de dados chamado `nassau\_tickets`.
+
+3\. Execute os comandos SQL de criação das tabelas disponibilizados na documentação do projeto.
 
 
 
-cd frontend
+\## 7. Configuração do backend
 
 
 
-Instale as dependencias:
+Abra um terminal na pasta `backend`:
 
 
+
+```bash
+
+cd backend
 
 npm install
 
-
-
-\## Execucao
+```
 
 
 
-Para executar o frontend em ambiente de desenvolvimento:
+Configure o arquivo `.env` dentro da pasta `backend`, utilizando as variáveis:
 
 
+
+```env
+
+DB\_HOST=localhost
+
+DB\_USER=seu\_usuario
+
+DB\_PASSWORD=sua\_senha
+
+DB\_NAME=nassau\_tickets
+
+DB\_PORT=3306
+
+JWT\_SECRET=sua\_chave\_secreta
+
+```
+
+
+
+Substitua os valores de exemplo pelas configurações do seu ambiente. Não compartilhe nem envie o arquivo `.env` ao GitHub.
+
+
+
+Para iniciar o backend:
+
+
+
+```bash
 
 npm run dev
 
-
-
-\## Configuracao
-
-
-
-As configuracoes necessarias do projeto serao documentadas conforme o desenvolvimento do sistema.
+```
 
 
 
-Informacoes sensiveis, como senhas e credenciais de banco de dados, nao devem ser armazenadas diretamente no repositorio.
+O servidor será executado em:
 
 
 
-\## Membros
+`http://localhost:3001`
 
 
 
-| Nome | Matricula | Funcao |
+\## 8. Configuração do frontend
+
+
+
+Abra outro terminal na pasta `frontend`:
+
+
+
+```bash
+
+cd frontend
+
+npm install
+
+npm run dev
+
+```
+
+
+
+O Vite exibirá no terminal o endereço local para acessar a aplicação, geralmente:
+
+
+
+`http://localhost:5173`
+
+
+
+Caso essa porta esteja ocupada, poderá ser utilizada outra porta indicada pelo Vite.
+
+
+
+\## 9. Execução do sistema
+
+
+
+Para utilizar o sistema, mantenha o MySQL e o backend em execução e inicie o frontend em outro terminal.
+
+
+
+O sistema disponibiliza interfaces para clientes, atendentes e gerentes, conforme as permissões de cada perfil.
+
+
+
+\## 10. Documentação
+
+
+
+A documentação complementar está disponível na pasta `docs/`, incluindo:
+
+
+
+\- Requisitos funcionais e não funcionais.
+
+\- Regras de negócio.
+
+\- Modelo Entidade-Relacionamento.
+
+\- Diagramas UML.
+
+\- Descrição das telas.
+
+\- Identidade visual.
+
+
+
+\## 11. Integrantes da equipe
+
+
+
+| Nome | Matrícula | Função |
 
 |---|---|---|
 
@@ -168,7 +288,7 @@ Informacoes sensiveis, como senhas e credenciais de banco de dados, nao devem se
 
 | Matheus Henrique Braga Carvalho | 01901320 | Testador |
 
-| Igor Vitorio Ribeiro Coutinho | 01907958 | Scrum Master |
+| Igor Vitório Ribeiro Coutinho | 01907958 | Scrum Master |
 
 | Simone Cordeiro | 01880148 | Documentador |
 
@@ -178,27 +298,29 @@ Informacoes sensiveis, como senhas e credenciais de banco de dados, nao devem se
 
 
 
-\## Branches
+\## 12. Branches
 
 
 
-O projeto utiliza as seguintes branches:
+O projeto utiliza duas branches principais:
 
 
 
-\- main - versao principal e estavel do projeto.
+\- `main`: versão principal e estável.
 
-\- dev - branch utilizada para o desenvolvimento.
-
-
-
-As novas funcionalidades e alteracoes devem ser desenvolvidas na branch dev e posteriormente integradas a main.
+\- `dev`: branch de desenvolvimento.
 
 
 
-\## Licenca
+As alterações são realizadas na branch `dev` e posteriormente integradas à `main`.
 
 
 
-Este projeto esta sob a licenca MIT. Consulte o arquivo LICENSE para mais informacoes.
+\## 13. Licença
+
+
+
+Este projeto está sob a licença MIT. Consulte o arquivo `LICENSE` para mais informações.
+
+
 
