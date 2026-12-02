@@ -1,24 +1,87 @@
+
 import './App.css'
 import { useState } from 'react'
+import Login from './pages/Login'
+import PainelAtendente from './pages/PainelAtendente'
+import PainelPublico from './pages/PainelPublico'
 
 function App() {
   const [ultimoTicket, setUltimoTicket] = useState(null)
-  const [contador, setContador] = useState(1)
   const [mensagem, setMensagem] = useState('Selecione o tipo de atendimento')
+  const [carregando, setCarregando] = useState(false)
 
-  const emitirTicket = (tipo, descricao) => {
-    const data = new Date()
+  const [tela, setTela] = useState('inicio')
+  const [dadosLogin, setDadosLogin] = useState(null)
 
-    const ano = String(data.getFullYear()).slice(-2)
-    const mes = String(data.getMonth() + 1).padStart(2, '0')
-    const dia = String(data.getDate()).padStart(2, '0')
-    const sequencia = String(contador).padStart(3, '0')
+  const emitirTicket = async (tipo, descricao) => {
+    setCarregando(true)
+    setMensagem('Emitindo seu ticket...')
 
-    const ticket = `${ano}${mes}${dia}-${tipo}${sequencia}`
+    try {
+      const resposta = await fetch('http://localhost:3001/api/tickets', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ tipo })
+      })
 
-    setUltimoTicket(ticket)
-    setMensagem(descricao)
-    setContador(contador + 1)
+      const dados = await resposta.json()
+
+      if (!resposta.ok) {
+        throw new Error(dados.mensagem || 'Não foi possível emitir o ticket.')
+      }
+
+      setUltimoTicket(dados.ticket.numero)
+      setMensagem(descricao)
+    } catch (erro) {
+      setMensagem(erro.message || 'Erro ao conectar com o servidor.')
+    } finally {
+      setCarregando(false)
+    }
+  }
+
+  function entrarNoSistema(dados) {
+    setDadosLogin(dados)
+    setTela('painel')
+  }
+
+  function sairDoSistema() {
+    setDadosLogin(null)
+    setTela('inicio')
+  }
+
+  if (tela === 'login') {
+    return (
+      <div className="app">
+        <button onClick={() => setTela('inicio')}>
+          Voltar para emissão de tickets
+        </button>
+        <Login aoLogar={entrarNoSistema} />
+      </div>
+    )
+  }
+
+  if (tela === 'painel') {
+    return (
+      <div className="app">
+        <PainelAtendente
+          dadosLogin={dadosLogin}
+          aoSair={sairDoSistema}
+        />
+      </div>
+    )
+  }
+
+  if (tela === 'publico') {
+    return (
+      <div className="app">
+        <button onClick={() => setTela('inicio')}>
+          Voltar para emissão de tickets
+        </button>
+        <PainelPublico />
+      </div>
+    )
   }
 
   return (
@@ -45,6 +108,7 @@ function App() {
 
           <div className="ticket-buttons">
             <button
+              disabled={carregando}
               onClick={() => emitirTicket('SP', 'Serviço Prioritário')}
             >
               <strong>SP</strong>
@@ -52,6 +116,7 @@ function App() {
             </button>
 
             <button
+              disabled={carregando}
               onClick={() => emitirTicket('SE', 'Retirada de Exames')}
             >
               <strong>SE</strong>
@@ -59,6 +124,7 @@ function App() {
             </button>
 
             <button
+              disabled={carregando}
               onClick={() => emitirTicket('SG', 'Serviço Geral')}
             >
               <strong>SG</strong>
@@ -93,6 +159,16 @@ function App() {
             <strong>Atendimento</strong>
             <span>Laboratório de Análises Clínicas</span>
           </div>
+        </section>
+
+        <section>
+          <button onClick={() => setTela('login')}>
+            Acesso do Funcionário
+          </button>
+
+          <button onClick={() => setTela('publico')}>
+            Painel de Chamadas
+          </button>
         </section>
       </main>
 

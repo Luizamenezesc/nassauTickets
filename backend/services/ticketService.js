@@ -63,74 +63,115 @@ async function listarTickets() {
     return tickets;
 }
 
+
+async function listarUltimasChamadas() {
+    const [tickets] = await conexao.promise().query(
+        `SELECT
+            t.numero,
+            t.tipo,
+            t.status,
+            h.guiche_id AS guicheId,
+            g.descricao AS guiche
+         FROM historico_atendimentos h
+         INNER JOIN tickets t ON h.ticket_id = t.id
+         LEFT JOIN guiches g ON h.guiche_id = g.id
+         WHERE t.status IN ('CHAMADA', 'CHAMADA_NOVAMENTE', 'EM_ATENDIMENTO', 'ATENDIDA')
+         ORDER BY h.data_primeira_chamada DESC, h.id DESC
+         LIMIT 5`
+    );
+
+    return tickets;
+}
+
 async function chamarProximoTicket(atendenteId, guicheId) {
     if (!atendenteId || !guicheId) {
         throw new Error("Atendente e guichê são obrigatórios.");
     }
 
-    const [guiches] = await conexao.promise().query(
-        `SELECT id
-         FROM guiches
-         WHERE id = ? AND ativo = TRUE`,
-        [guicheId]
-    );
+    const conexaoIndividual = await conexao.promise().getConnection();
 
-    if (guiches.length === 0) {
-        throw new Error("Guichê inválido ou inativo.");
-    }
+    try {
+        await conexaoIndividual.beginTransaction();
 
-    let ticket = null;
+        const [guiches] = await conexaoIndividual.query(
+            `SELECT id
+             FROM guiches
+             WHERE id = ? AND ativo = TRUE`,
+            [guicheId]
+        );
 
-    if (proximaEtapa === "SP") {
-        ticket = await buscarAguardando("SP");
+        if (guiches.length === 0) {
+            throw new Error("Guichê inválido ou inativo.");
+        }
 
-        if (ticket) {
-            proximaEtapa = "SE_OU_SG";
+        let ticket = null;
+        const etapaAtual = proximaEtapa;
+
+        async function buscar(tipo) {
+            const [tickets] = await conexaoIndividual.query(
+                `SELECT id, numero, tipo, status
+                 FROM tickets
+                 WHERE tipo = ? AND status = 'AGUARDANDO'
+                 ORDER BY id ASC
+                 LIMIT 1
+                 FOR UPDATE`,
+                [tipo]
+            );
+
+            return tickets[0] || null;
+        }
+
+        if (etapaAtual === "SP") {
+            ticket = await buscar("SP");
+
+            if (ticket) {
+                proximaEtapa = "SE_OU_SG";
+            } else {
+                ticket = await buscar("SE");
+                if (!ticket) ticket = await buscar("SG");
+            }
         } else {
-            ticket = await buscarAguardando("SE");
+            ticket = await buscar("SE");
+            if (!ticket) ticket = await buscar("SG");
 
-            if (!ticket) {
-                ticket = await buscarAguardando("SG");
+            if (ticket) {
+                proximaEtapa = "SP";
+            } else {
+                ticket = await buscar("SP");
+                if (ticket) proximaEtapa = "SE_OU_SG";
             }
         }
-    } else {
-        ticket = await buscarAguardando("SE");
 
         if (!ticket) {
-            ticket = await buscarAguardando("SG");
+            await conexaoIndividual.commit();
+            return null;
         }
 
-        if (ticket) {
-            proximaEtapa = "SP";
-        } else {
-            ticket = await buscarAguardando("SP");
-        }
+        await conexaoIndividual.query(
+            `UPDATE tickets
+             SET status = 'CHAMADA',
+                 data_primeira_chamada = NOW()
+             WHERE id = ? AND status = 'AGUARDANDO'`,
+            [ticket.id]
+        );
 
-        if (ticket && ticket.tipo === "SP") {
-            proximaEtapa = "SE_OU_SG";
-        }
+        await conexaoIndividual.query(
+            `INSERT INTO historico_atendimentos
+             (ticket_id, atendente_id, guiche_id, data_primeira_chamada, status)
+             VALUES (?, ?, ?, NOW(), 'CHAMADA')`,
+            [ticket.id, atendenteId, guicheId]
+        );
+
+        await conexaoIndividual.commit();
+
+        return await buscarPorNumero(ticket.numero);
+
+    } catch (erro) {
+        await conexaoIndividual.rollback();
+        throw erro;
+    } finally {
+        conexaoIndividual.release();
     }
-
-    if (!ticket) {
-        return null;
-    }
-
-    await conexao.promise().query(
-        `UPDATE tickets
-         SET status = 'CHAMADA',
-             data_primeira_chamada = NOW()
-         WHERE id = ?`,
-        [ticket.id]
-    );
-
-    await conexao.promise().query(
-        `INSERT INTO historico_atendimentos
-         (ticket_id, atendente_id, guiche_id, data_primeira_chamada, status)
-         VALUES (?, ?, ?, NOW(), 'CHAMADA')`,
-        [ticket.id, atendenteId, guicheId]
-    );
-
-    return await buscarPorNumero(ticket.numero);
 }
 
 async function buscarAguardando(tipo) {
@@ -298,6 +339,7 @@ await conexao.promise().query(
 module.exports = {
     emitirTicket,
     listarTickets,
+    listarUltimasChamadas,
     chamarProximoTicket,
     iniciarAtendimento,
     finalizarAtendimento,

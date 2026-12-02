@@ -11,6 +11,9 @@ router.post("/", ticketController.criarTicket);
 // Rota pública para consultar os tickets
 router.get("/", ticketController.buscarTickets);
 
+// Rota pública para consultar as cinco últimas chamadas
+router.get("/ultimas-chamadas", ticketController.buscarUltimasChamadas);
+
 // Rotas protegidas: exigem login
 router.post("/chamar", verificarToken, ticketController.chamarProximo);
 

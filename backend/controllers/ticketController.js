@@ -33,6 +33,23 @@ async function buscarTickets(req, res) {
     }
 }
 
+
+async function buscarUltimasChamadas(req, res) {
+    try {
+        const tickets = await ticketService.listarUltimasChamadas();
+
+        return res.status(200).json({
+            total: tickets.length,
+            tickets
+        });
+    } catch (erro) {
+        return res.status(500).json({
+            mensagem: "Erro ao buscar as últimas chamadas.",
+            erro: erro.message
+        });
+    }
+}
+
 async function chamarProximo(req, res) {
     try {
         const { guiche_id } = req.body;
@@ -127,6 +144,7 @@ async function marcarNaoCompareceu(req, res) {
 module.exports = {
     criarTicket,
     buscarTickets,
+    buscarUltimasChamadas,
     chamarProximo,
     iniciarAtendimento,
     finalizarAtendimento,
