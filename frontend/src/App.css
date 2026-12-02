@@ -466,3 +466,35 @@ footer {
 .login-form h2 {
   color: #263238;
 }
+
+/* Correção de contraste do painel do atendente */
+
+.painel-atendente {
+  color: #263238;
+}
+
+.painel-atendente header h1,
+.painel-atendente section h2 {
+  color: #123c69 !important;
+}
+
+.painel-atendente header p,
+.painel-atendente section p,
+.painel-atendente label {
+  color: #263238 !important;
+}
+
+.painel-atendente select,
+.painel-atendente select option {
+  background-color: #ffffff !important;
+  color: #263238 !important;
+}
+
+.painel-atendente select {
+  border: 1px solid #b0bec5;
+}
+
+.painel-atendente section {
+  background-color: #ffffff;
+  color: #263238;
+}
