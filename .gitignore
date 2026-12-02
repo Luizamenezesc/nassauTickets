@@ -30,3 +30,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+backend/.env
+
+# Arquivo auxiliar de redefinição de senha
+backend/redefinirSenha.js
