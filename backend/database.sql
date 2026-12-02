@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS tickets (
         'CHAMADA_NOVAMENTE',
         'EM_ATENDIMENTO',
         'ATENDIDA',
-        'NAO_COMPARECEU'
+        'NAO_COMPARECEU',
+        'DESCARTADA'
     ) NOT NULL DEFAULT 'AGUARDANDO',
     data_emissao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     data_primeira_chamada DATETIME,

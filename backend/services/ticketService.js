@@ -3,6 +3,29 @@ const conexao = require("../config/database");
 
 let proximaEtapa = "SP";
 
+function verificarHorarioFuncionamento() {
+    const modoDemonstracao =
+        process.env.MODO_DEMONSTRACAO === "true";
+
+    if (modoDemonstracao) {
+        return;
+    }
+
+    const agora = new Date();
+
+    const minutosAtuais =
+        agora.getHours() * 60 + agora.getMinutes();
+
+    const inicio = 7 * 60;
+    const fim = 17 * 60;
+
+    if (minutosAtuais < inicio || minutosAtuais >= fim) {
+        throw new Error(
+            "O atendimento funciona das 07h às 17h."
+        );
+    }
+}
+
 function obterDataAtual() {
     const agora = new Date();
 
@@ -14,8 +37,9 @@ function obterDataAtual() {
 }
 
 async function emitirTicket(tipo) {
-    if (!["SP", "SE", "SG"].includes(tipo)) {
-        throw new Error("Tipo de atendimento inválido.");
+    verificarHorarioFuncionamento();
+
+    if (!["SP", "SE", "SG"].includes(tipo)) {        throw new Error("Tipo de atendimento inválido.");
     }
 
     const data = obterDataAtual();
@@ -84,8 +108,9 @@ async function listarUltimasChamadas() {
 }
 
 async function chamarProximoTicket(atendenteId, guicheId) {
-    if (!atendenteId || !guicheId) {
-        throw new Error("Atendente e guichê são obrigatórios.");
+    verificarHorarioFuncionamento();
+
+    if (!atendenteId || !guicheId) {        throw new Error("Atendente e guichê são obrigatórios.");
     }
 
     const conexaoIndividual = await conexao.promise().getConnection();
@@ -336,6 +361,20 @@ await conexao.promise().query(
     return await buscarPorNumero(numero);
 }
 
+async function descartarTicketsAguardando() {
+    if (process.env.MODO_DEMONSTRACAO === "true") {
+        return 0;
+    }
+
+    const [resultado] = await conexao.promise().query(
+        `UPDATE tickets
+         SET status = 'DESCARTADA'
+         WHERE status = 'AGUARDANDO'`
+    );
+
+    return resultado.affectedRows;
+}
+
 module.exports = {
     emitirTicket,
     listarTickets,
@@ -344,5 +383,6 @@ module.exports = {
     iniciarAtendimento,
     finalizarAtendimento,
     chamarNovamente,
-    marcarNaoCompareceu
+    marcarNaoCompareceu,
+    descartarTicketsAguardando
 };
