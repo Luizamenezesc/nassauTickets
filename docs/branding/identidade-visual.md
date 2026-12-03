@@ -1,5 +1,3 @@
-
-
 \# Identidade Visual - nassauTickets
 
 
@@ -84,6 +82,8 @@ O sistema possui adaptações para telas menores, utilizando CSS Media Queries.
 
 Em dispositivos com largura inferior a 700 pixels:
 
+
+
 \- Os botões de emissão de tickets passam a ser exibidos em coluna.
 
 \- Os blocos de informações são reorganizados.
@@ -99,6 +99,4 @@ Em dispositivos com largura inferior a 700 pixels:
 
 
 A identidade visual busca proporcionar uma experiência intuitiva e consistente para clientes, atendentes e gerentes, mantendo o padrão visual entre as diferentes telas do sistema.
-
-
 

@@ -76,8 +76,8 @@ nassauTickets/
 CREATE DATABASE nassau_tickets;
 ```
 
-4. Utilize o banco de dados `nassau_tickets`.
-5. Crie as tabelas necessárias conforme o modelo de dados documentado em `docs/mer/modelo-er.md`.
+4. Selecione o banco de dados `nassau_tickets`.
+5. Abra o arquivo `backend/database.sql` e execute seu conteúdo no MySQL Workbench para criar as tabelas necessárias.
 
 O sistema utiliza as tabelas `tickets`, `atendentes`, `guiches` e `historico_atendimentos`.
 
@@ -99,9 +99,15 @@ DB_PASSWORD=sua_senha
 DB_NAME=nassau_tickets
 DB_PORT=3306
 JWT_SECRET=sua_chave_secreta
+MODO_DEMONSTRACAO=false
 ```
 
 Substitua os valores de exemplo pelas configurações do seu ambiente.
+
+**Modo de funcionamento:**
+
+- `MODO_DEMONSTRACAO=true`: permite demonstrar o sistema fora do horário comercial e impede o encerramento automático da fila.
+- `MODO_DEMONSTRACAO=false`: aplica o horário de funcionamento das 07h às 17h e habilita o encerramento diário da fila.
 
 **Importante:** não compartilhe o arquivo `.env` nem envie credenciais para o GitHub.
 

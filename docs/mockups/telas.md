@@ -1,5 +1,3 @@
-
-
 \# Mockups das Telas - nassauTickets
 
 
@@ -13,6 +11,8 @@
 
 
 \*\*Elementos da tela:\*\*
+
+
 
 \- Nome do sistema nassauTickets.
 
@@ -42,6 +42,8 @@
 
 \*\*Elementos da tela:\*\*
 
+
+
 \- Campo de usuário.
 
 \- Campo de senha.
@@ -61,6 +63,8 @@
 
 
 \*\*Elementos da tela:\*\*
+
+
 
 \- Identificação do funcionário.
 
@@ -90,6 +94,8 @@
 
 \*\*Elementos da tela:\*\*
 
+
+
 \- Identificação do sistema.
 
 \- Exibição dos cinco últimos tickets chamados.
@@ -115,6 +121,8 @@
 
 
 \*\*Elementos da tela:\*\*
+
+
 
 \- Campo para nome.
 
@@ -142,6 +150,8 @@
 
 \*\*Elementos da tela:\*\*
 
+
+
 \- Seleção de relatório diário ou mensal.
 
 \- Campos para informar data, mês e ano.
@@ -167,6 +177,4 @@
 
 
 As telas foram organizadas para facilitar a utilização do sistema por clientes, atendentes e gerentes, respeitando as permissões de cada perfil.
-
-
 
